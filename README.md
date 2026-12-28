@@ -11,8 +11,9 @@ Personal developer portfolio — plain HTML, CSS and JavaScript, no frameworks.
 | File | Purpose |
 |---|---|
 | `index.html` | Page content and sections |
-| `styles.css` | KDE Breeze layout with a touch of Steam: tokens (`:root`) with a navy and light blue palette, the CSS-drawn Konsole window and icons, light/dark themes |
-| `script.js` | Theme toggle, typing effect in the Konsole window, scroll reveal |
+| `styles.css` | Steam-profile design: tokens (`:root`) with a navy and light blue palette, profile card, capsules, timeline and badges, CSS-drawn icons and Konsole window, light/dark themes |
+| `script.js` | Theme toggle, typing effect in the Konsole window, scroll reveal, current section in the top bar |
+| `favicon.svg` | Tab icon |
 | `.github/workflows/maintenance.yml` | Automated checks on every push + weekly link check |
 | `.github/scripts/privacy-scan.sh` | Blocks private data and secrets from being committed |
 

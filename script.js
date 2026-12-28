@@ -22,7 +22,7 @@ if (typed) {
 }
 
 // Reveal sections on scroll
-const items = document.querySelectorAll('.card, .timeline > li, .cred');
+const items = document.querySelectorAll('.card, .timeline > li, .badges li');
 if ('IntersectionObserver' in window && !reduce) {
   items.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
@@ -30,5 +30,24 @@ if ('IntersectionObserver' in window && !reduce) {
   }, { threshold: 0.12 });
   items.forEach(el => io.observe(el));
 }
+
+// Mark the section being read in the top bar
+const nav = document.querySelector('.bar nav');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(a => document.querySelector(a.hash));
+let current = -1;
+const spy = () => {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let n = atEnd ? sections.length - 1 : sections.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight * 0.35);
+  if (n < 0) n = 0;
+  if (n === current) return;
+  current = n;
+  links.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  // Keep it visible when the bar scrolls sideways (phones)
+  nav.scrollTo({ left: links[n].offsetLeft - nav.offsetLeft - 40 });
+};
+addEventListener('scroll', spy, { passive: true });
+addEventListener('resize', spy);
+spy();
 
 document.getElementById('year').textContent = new Date().getFullYear();
