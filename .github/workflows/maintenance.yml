@@ -31,7 +31,12 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check script.js
 
+      - name: Install pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
       - name: Privacy & secrets scan
+        env:
+          PRIVATE_PATTERNS: ${{ secrets.PRIVATE_PATTERNS }}
         run: bash .github/scripts/privacy-scan.sh
 
       - name: Check links
