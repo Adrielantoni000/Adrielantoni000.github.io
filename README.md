@@ -11,9 +11,10 @@ Personal developer portfolio — plain HTML, CSS and JavaScript, no frameworks.
 | File | Purpose |
 |---|---|
 | `index.html` | Page content and sections |
-| `styles.css` | Steam-profile design: tokens (`:root`) with a navy and light blue palette, profile card, capsules, timeline and badges, CSS-drawn icons and Konsole window, light/dark themes |
-| `script.js` | Theme toggle, typing effect in the Konsole window, scroll reveal, current section in the top bar |
+| `styles.css` | Same look as the BlickByBlicks app: tokens (`:root`) with the espresso, cognac and emerald palette, glass panels, chips and the ticket screen, dark/light themes |
+| `script.js` | Theme toggle, current section in the header bar, resume ticket |
 | `favicon.svg` | Tab icon |
+| `resume/` | Resume in English and Spanish: PDF without phone number, and the preview image of each |
 | `.github/workflows/maintenance.yml` | Automated checks on every push + weekly link check |
 | `.github/scripts/privacy-scan.sh` | Blocks private data and secrets from being committed |
 
